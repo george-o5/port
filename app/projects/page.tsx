@@ -1,10 +1,14 @@
+import ProjectGrid from '@/components/organisms/ProjectGrid';
+
 export default function ProjectsPage() {
   return (
-    <div className="min-h-screen py-20 px-6">
-      <div className="max-w-6xl mx-auto">
-        <h1 className="text-5xl font-bold mb-12">Projects</h1>
-        <p className="text-text-secondary mb-12">Coming soon - Project showcase with all 5 projects</p>
+    <main className="min-h-screen pt-24 pb-16">
+      <div className="max-w-5xl mx-auto px-6">
+        <h1 className="text-5xl md:text-6xl font-serif text-white mb-12 text-center">
+          Selected Work
+        </h1>
+        <ProjectGrid />
       </div>
-    </div>
+    </main>
   );
 }

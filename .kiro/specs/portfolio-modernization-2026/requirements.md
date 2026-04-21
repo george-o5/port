@@ -247,7 +247,7 @@ A comprehensive modernization of an existing vanilla HTML/CSS/JS portfolio websi
 
 #### Acceptance Criteria
 
-1. THE About page SHALL display the existing biography with preserved content
+1. THE About page SHALL display the biography with the following exact content: "Software Engineer with a core focus on clean architecture and RESTful API design. Proven track record of building scalable full-stack projects—from blockchain marketplaces to diagnostic SaaS platforms—using Java, TypeScript, and React. Dedicated to solving real-world problems through efficient logic, end-to-end ownership, and advanced prompt engineering techniques"
 2. THE About page SHALL implement a skills section with categorized skill groups
 3. THE About page SHALL display skills as interactive tags or cards
 4. THE About page SHALL implement a responsive grid layout for skill categories
