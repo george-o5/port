@@ -16,13 +16,11 @@ export default function ContactPage() {
     e.preventDefault();
     setIsSubmitting(true);
     
-    // Simulate form submission
     await new Promise(resolve => setTimeout(resolve, 1500));
     
     setIsSubmitting(false);
     setIsSuccess(true);
     
-    // Reset form after 3 seconds
     setTimeout(() => {
       setIsSuccess(false);
       setFormData({ name: '', email: '', message: '' });
@@ -36,77 +34,105 @@ export default function ContactPage() {
     }));
   };
 
-  return (
-    <div className="min-h-screen bg-[#0a0a0a] text-white">
-      <main className="max-w-7xl mx-auto px-6 py-20 lg:py-32">
-        <div className="grid lg:grid-cols-2 gap-16 lg:gap-24">
-          {/* Left Side - Contact Info */}
-          <motion.div
-            initial={{ opacity: 0, x: -30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6 }}
-            className="space-y-8"
-          >
-            <h1 className="text-5xl lg:text-7xl font-bold leading-tight">
-              Let's build<br />something
-            </h1>
-            
-            <div className="space-y-6 text-lg">
-              <div>
-                <p className="text-[#808080] mb-2">Email</p>
-                <a 
-                  href="mailto:kavingeorge2005@gmail.com"
-                  className="text-[#4a9eff] hover:text-[#3d8bdb] transition-colors duration-300 underline decoration-1 underline-offset-4"
-                >
-                  kavingeorge2005@gmail.com
-                </a>
-              </div>
-              
-              <div>
-                <p className="text-[#808080] mb-2">Phone</p>
-                <a 
-                  href="tel:+917200749277"
-                  className="text-[#4a9eff] hover:text-[#3d8bdb] transition-colors duration-300 underline decoration-1 underline-offset-4"
-                >
-                  +91 7200749277
-                </a>
-              </div>
-              
-              <div>
-                <p className="text-[#808080] mb-2">LinkedIn</p>
-                <a 
-                  href="https://www.linkedin.com/in/kavin-george-24a364293/"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#4a9eff] hover:text-[#3d8bdb] transition-colors duration-300 underline decoration-1 underline-offset-4"
-                >
-                  linkedin.com/in/kavin-george
-                </a>
-              </div>
-              
-              <div>
-                <p className="text-[#808080] mb-2">GitHub</p>
-                <a 
-                  href="https://github.com/george-o5"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-[#4a9eff] hover:text-[#3d8bdb] transition-colors duration-300 underline decoration-1 underline-offset-4"
-                >
-                  github.com/george-o5
-                </a>
-              </div>
-            </div>
-          </motion.div>
+  const containerVariants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: {
+        staggerChildren: 0.1,
+      },
+    },
+  };
 
-          {/* Right Side - Contact Form */}
-          <motion.div
-            initial={{ opacity: 0, x: 30 }}
-            animate={{ opacity: 1, x: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
-            <form onSubmit={handleSubmit} className="space-y-6">
+  const itemVariants = {
+    hidden: { opacity: 0, y: 100 },
+    visible: {
+      opacity: 1,
+      y: 0,
+      transition: {
+        duration: 1.2,
+        ease: [0.76, 0, 0.24, 1],
+      },
+    },
+  };
+
+  return (
+    <div className="min-h-screen">
+      <main className="max-w-6xl mx-auto px-8 py-32">
+        <motion.div
+          variants={containerVariants}
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true, amount: 0.2 }}
+          className="grid lg:grid-cols-2 gap-20 lg:gap-32"
+        >
+          <div className="space-y-10">
+            <div className="overflow-hidden">
+              <motion.h1
+                variants={itemVariants}
+                className="text-6xl lg:text-7xl font-playfair tracking-tighter leading-tight"
+              >
+                Let's build<br />something
+              </motion.h1>
+            </div>
+            
+            <div className="overflow-hidden">
+              <motion.div variants={itemVariants} className="space-y-8 text-base">
+                <div>
+                  <p className="text-zinc-500 mb-2 text-xs tracking-widest uppercase font-mono">Email</p>
+                  <a 
+                    href="mailto:kavingeorge2005@gmail.com"
+                    className="text-white hover:text-zinc-300 transition-colors"
+                  >
+                    kavingeorge2005@gmail.com
+                  </a>
+                </div>
+                
+                <div>
+                  <p className="text-zinc-500 mb-2 text-xs tracking-widest uppercase font-mono">Phone</p>
+                  <a 
+                    href="tel:+917200749277"
+                    className="text-white hover:text-zinc-300 transition-colors"
+                  >
+                    +91 7200749277
+                  </a>
+                </div>
+                
+                <div>
+                  <p className="text-zinc-500 mb-2 text-xs tracking-widest uppercase font-mono">LinkedIn</p>
+                  <a 
+                    href="https://www.linkedin.com/in/kavin-george-24a364293/"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-white hover:text-zinc-300 transition-colors"
+                  >
+                    linkedin.com/in/kavin-george
+                  </a>
+                </div>
+                
+                <div>
+                  <p className="text-zinc-500 mb-2 text-xs tracking-widest uppercase font-mono">GitHub</p>
+                  <a 
+                    href="https://github.com/george-o5"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-white hover:text-zinc-300 transition-colors"
+                  >
+                    github.com/george-o5
+                  </a>
+                </div>
+              </motion.div>
+            </div>
+          </div>
+
+          <div className="overflow-hidden">
+            <motion.form
+              variants={itemVariants}
+              onSubmit={handleSubmit}
+              className="space-y-6"
+            >
               <div>
-                <label htmlFor="name" className="block text-sm text-[#b0b0b0] mb-2">
+                <label htmlFor="name" className="block text-xs text-zinc-500 mb-3 tracking-widest uppercase font-mono">
                   Name
                 </label>
                 <input
@@ -116,13 +142,13 @@ export default function ContactPage() {
                   value={formData.name}
                   onChange={handleChange}
                   required
-                  className="w-full bg-[#1a1a1a] border border-[#2a2a2a] rounded-lg px-4 py-3 text-white placeholder-[#808080] focus:outline-none focus:border-[#4a9eff] transition-colors duration-300"
+                  className="w-full bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl px-5 py-4 text-white placeholder-zinc-500 focus:outline-none focus:border-white/30 transition-all"
                   placeholder="Your name"
                 />
               </div>
 
               <div>
-                <label htmlFor="email" className="block text-sm text-[#b0b0b0] mb-2">
+                <label htmlFor="email" className="block text-xs text-zinc-500 mb-3 tracking-widest uppercase font-mono">
                   Email
                 </label>
                 <input
@@ -132,13 +158,13 @@ export default function ContactPage() {
                   value={formData.email}
                   onChange={handleChange}
                   required
-                  className="w-full bg-[#1a1a1a] border border-[#2a2a2a] rounded-lg px-4 py-3 text-white placeholder-[#808080] focus:outline-none focus:border-[#4a9eff] transition-colors duration-300"
+                  className="w-full bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl px-5 py-4 text-white placeholder-zinc-500 focus:outline-none focus:border-white/30 transition-all"
                   placeholder="your.email@example.com"
                 />
               </div>
 
               <div>
-                <label htmlFor="message" className="block text-sm text-[#b0b0b0] mb-2">
+                <label htmlFor="message" className="block text-xs text-zinc-500 mb-3 tracking-widest uppercase font-mono">
                   Message
                 </label>
                 <textarea
@@ -148,7 +174,7 @@ export default function ContactPage() {
                   onChange={handleChange}
                   required
                   rows={6}
-                  className="w-full bg-[#1a1a1a] border border-[#2a2a2a] rounded-lg px-4 py-3 text-white placeholder-[#808080] focus:outline-none focus:border-[#4a9eff] transition-colors duration-300 resize-none"
+                  className="w-full bg-white/5 backdrop-blur-sm border border-white/10 rounded-xl px-5 py-4 text-white placeholder-zinc-500 focus:outline-none focus:border-white/30 transition-all resize-none"
                   placeholder="Tell me about your project..."
                 />
               </div>
@@ -156,7 +182,7 @@ export default function ContactPage() {
               <motion.button
                 type="submit"
                 disabled={isSubmitting || isSuccess}
-                className="w-full bg-[#4a9eff] hover:bg-[#3d8bdb] text-white font-medium py-3 px-6 rounded-lg transition-colors duration-300 disabled:opacity-50 disabled:cursor-not-allowed"
+                className="w-full bg-white text-black font-medium py-4 px-6 rounded-full transition-all disabled:opacity-50 disabled:cursor-not-allowed hover:bg-zinc-200"
                 whileHover={{ scale: isSubmitting || isSuccess ? 1 : 1.02 }}
                 whileTap={{ scale: isSubmitting || isSuccess ? 1 : 0.98 }}
               >
@@ -177,14 +203,13 @@ export default function ContactPage() {
                   'Send'
                 )}
               </motion.button>
-            </form>
-          </motion.div>
-        </div>
+            </motion.form>
+          </div>
+        </motion.div>
       </main>
 
-      {/* Footer */}
-      <footer className="border-t border-[#2a2a2a] py-8">
-        <div className="max-w-7xl mx-auto px-6 text-center text-[#808080] text-sm">
+      <footer className="border-t border-white/5 py-8">
+        <div className="max-w-6xl mx-auto px-8 text-center text-zinc-500 text-sm tracking-wide">
           © 2026 Kavin George — Aspiring Software Engineer.
         </div>
       </footer>

@@ -1,11 +1,20 @@
 import type { Metadata } from 'next';
-import { Inter, Playfair_Display } from 'next/font/google';
+import { Inter as Geist_Sans, Playfair_Display, Space_Mono } from 'next/font/google';
 import './globals.css';
+import PageLoader from '@/components/molecules/PageLoader';
+import Navbar from '@/components/layout/Navbar';
 
-const inter = Inter({
+const geistSans = Geist_Sans({
   subsets: ['latin'],
   variable: '--font-geist-sans',
   display: 'swap',
+});
+
+const geistMono = Space_Mono({
+  subsets: ['latin'],
+  variable: '--font-geist-mono',
+  display: 'swap',
+  weight: ['400', '700'],
 });
 
 const playfair = Playfair_Display({
@@ -39,56 +48,17 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${inter.variable} ${playfair.variable}`}>
-      <body className="font-sans bg-bg-primary text-text-primary antialiased">
-        {/* Skip to content for accessibility */}
+    <html lang="en" className={`${geistSans.variable} ${geistMono.variable} ${playfair.variable}`}>
+      <body className="antialiased">
+        <PageLoader />
+        
         <a href="#main-content" className="skip-to-content">
           Skip to main content
         </a>
         
-        {/* Navigation */}
-        <nav className="fixed top-0 left-0 right-0 z-40 bg-bg-primary/95 backdrop-blur-xl border-b border-border-primary">
-          <div className="max-w-7xl mx-auto px-6 py-4">
-            <div className="flex items-center justify-between">
-              {/* Brand */}
-              <a href="/" className="text-xl font-bold tracking-tight hover:text-accent-primary">
-                Kavin George
-              </a>
-              
-              {/* Nav Links */}
-              <ul className="flex items-center gap-8">
-                <li>
-                  <a href="/" className="text-sm font-medium text-text-muted hover:text-text-primary">
-                    Home
-                  </a>
-                </li>
-                <li>
-                  <a href="/about" className="text-sm font-medium text-text-muted hover:text-text-primary">
-                    About
-                  </a>
-                </li>
-                <li>
-                  <a href="/projects" className="text-sm font-medium text-text-muted hover:text-text-primary">
-                    Projects
-                  </a>
-                </li>
-                <li>
-                  <a href="/experience" className="text-sm font-medium text-text-muted hover:text-text-primary">
-                    Experience
-                  </a>
-                </li>
-                <li>
-                  <a href="/contact" className="text-sm font-medium text-text-muted hover:text-text-primary">
-                    Contact
-                  </a>
-                </li>
-              </ul>
-            </div>
-          </div>
-        </nav>
+        <Navbar />
         
-        {/* Main Content */}
-        <main id="main-content" className="pt-20">
+        <main id="main-content">
           {children}
         </main>
       </body>
